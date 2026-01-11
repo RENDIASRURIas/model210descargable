@@ -1,0 +1,27 @@
+{
+  "name": "podatkipdf-landing",
+  "version": "1.0.0",
+  "description": "Landing page for Model 210 PDF guide - PGK",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.7",
+    "nodemailer": "^6.9.8"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "landing",
+    "model-210",
+    "irnr",
+    "podatki",
+    "hiszpania"
+  ],
+  "author": "PGK - Polska Grupa Konsultingowa",
+  "license": "UNLICENSED"
+}

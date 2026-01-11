@@ -1,0 +1,31 @@
+services:
+  landing-210:
+    image: node:18-alpine
+    working_dir: /app
+    command: sh -c "npm install && node server.js"
+    volumes:
+      - ./data:/app/data
+      - ./public:/app/public
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      # Email configuration
+      - EMAIL_SERVER_SMTP=mail.pgkhiszpania.com
+      - EMAIL_PORT_SMTP=465
+      - EMAIL_USER=info@pgkhiszpania.com
+      - EMAIL_PASSWORD=Kocham647.
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.landing210.rule=Host(`model210.podatkihiszpania.com`)"
+      - "traefik.http.routers.landing210.entrypoints=websecure"
+      - "traefik.http.routers.landing210.tls=true"
+      - "traefik.http.services.landing210.loadbalancer.server.port=3000"
+    networks:
+      - default
+      - dokploy-network
+
+networks:
+  default:
+  dokploy-network:
+    external: true
